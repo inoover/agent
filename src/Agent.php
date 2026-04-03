@@ -323,7 +323,11 @@ class Agent extends Mobile_Detect {
         // Check if the additional properties have been added already
         if ( ! array_key_exists($check, parent::$properties))
         {
-            // TODO: why is mergeRules not working here?
+            // array_merge is intentional here rather than mergeRules: $properties
+            // contains version-extraction templates (e.g. 'Windows NT [VER]'), not
+            // regex detection rules. mergeRules concatenates duplicate keys with '|',
+            // which would corrupt the template syntax. array_merge correctly adds the
+            // additional property templates without modifying existing ones.
             parent::$properties = array_merge(
                 parent::$properties,
                 static::$additionalProperties
